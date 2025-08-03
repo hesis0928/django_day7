@@ -3,5 +3,8 @@
   <component name="Black">
     <option name="sdkName" value="/usr/bin/python3 (3)" />
   </component>
-  <component name="ProjectRootManager" version="2" project-jdk-name="Python 3.12.3 WSL (Ubuntu-24.04): (/home/ckd30/.cache/pypoetry/virtualenvs/app-bookmark-UnssJwRS-py3.12/bin/python)" project-jdk-type="Python SDK" />
+  <component name="ProjectRootManager" version="2" project-jdk-name="Python 3.12.3 WSL (Ubuntu-24.04): (/home/ckd30/.cache/pypoetry/virtualenvs/todolist-MRgi-gtx-py3.12/bin/python)" project-jdk-type="Python SDK" />
+  <component name="PyPackaging">
+    <option name="earlyReleasesAsUpgrades" value="true" />
+  </component>
 </project>

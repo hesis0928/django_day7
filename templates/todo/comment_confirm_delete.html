@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container py-4">
+  <h2>댓글 삭제 확인</h2>
+  <p>다음 댓글을 삭제하시겠습니까?</p>
+  <blockquote>{{ object.message }}</blockquote>
+  <form method="post">
+    {% csrf_token %}
+    <button class="btn btn-danger" type="submit">삭제</button>
+    <a href="{% url 'cbv:cbv_todo_info' object.todo.pk %}#comments" class="btn btn-secondary">취소</a>
+  </form>
+</div>
+{% endblock %}

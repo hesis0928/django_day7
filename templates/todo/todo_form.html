@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container py-4">
+  <h1>{{ object|yesno:"수정,생성" }} To-Do</h1>
+  <form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button class="btn btn-primary" type="submit">
+      {% if object %}업데이트{% else %}작성{% endif %}
+    </button>
+    <a href="{% url 'cbv:cbv_todo_list' %}" class="btn btn-secondary">취소</a>
+  </form>
+</div>
+{% endblock %}

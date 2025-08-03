@@ -24,6 +24,9 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+    'django_summernote',
+    'django_cleanup.apps.CleanupConfig',
+
 
     # 내 앱
     'users.apps.UsersConfig',
@@ -113,6 +116,10 @@ USE_TZ = True
 # ─────────────────────────────────────────────────────────────
 # 11) 정적 파일 (CSS, JS, 이미지)
 # ─────────────────────────────────────────────────────────────
+# static / media 설정
+from pathlib import Path
+BASE_DIR = Path(__file__).resolve().parent.parent
+
 STATIC_URL = '/static/'
 
 # 개발 중에는 아래 폴더를 탐색
@@ -144,3 +151,17 @@ LOGOUT_REDIRECT_URL = 'users:login'
 # 14) 나머지 설정 (기본값 유지)
 # ─────────────────────────────────────────────────────────────
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+
+# Summernote 설정
+X_FRAME_OPTIONS = 'SAMEORIGIN'
+SUMMERNOTE_CONFIG = {
+    'iframe': False,
+    'summernote': {
+        'toolbar': [
+            ['style', ['bold', 'italic', 'underline', 'clear']],
+            ['para', ['ul', 'ol', 'paragraph']],
+            ['insert', ['link', 'picture', 'video']],
+            ['view', ['fullscreen', 'codeview']],
+        ],
+    },
+}

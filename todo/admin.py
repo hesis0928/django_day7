@@ -1,25 +1,24 @@
 from django.contrib import admin
-from .models import Todo
-from .models import Comment
+from django_summernote.admin import SummernoteModelAdmin
+from .models import Todo, Comment
+
 
 @admin.register(Todo)
-class TodoAdmin(admin.ModelAdmin):
-    list_display = (
-        'user_username',
-        'title',
-        'category',
-        'is_completed',
-        'created_at',
+class TodoAdmin(SummernoteModelAdmin):
+    summernote_fields = ('description',)
+    list_display       = ('title', 'user', 'is_completed', 'created_at')
+    fieldsets = (
+        (None, {
+            'fields': (
+                'user', 'title', 'description',
+                'start_date', 'end_date', 'is_completed',
+                'completed_image', 'thumbnail'
+            )
+        }),
     )
-    list_editable = ('is_completed',)
 
-    def user_username(self, obj):
-        return obj.user.username
-    user_username.short_description = '작성자'
-    user_username.admin_order_field = 'user__username'
 
 @admin.register(Comment)
 class CommentAdmin(admin.ModelAdmin):
-    list_display = ('todo', 'user', 'message', 'created_at')
-    list_filter  = ('created_at', 'user')
-    search_fields = ('message', 'user__username')
+    list_display    = ('todo', 'user', 'created_at')
+    readonly_fields = ('created_at', 'updated_at')

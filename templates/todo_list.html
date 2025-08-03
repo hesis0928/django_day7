@@ -8,5 +8,5 @@
       <a href="{% url 'cbv:cbv_todo_info' todo.pk %}">{{ todo.title }}</a>
     </p>
   {% endfor %}
-  {% include 'pagination.html' with page_obj=page_obj %}
+  {% include 'todo/pagination.html' with page_obj=page_obj %}
 {% endblock %}

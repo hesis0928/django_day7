@@ -2,39 +2,34 @@
 {% block content %}
 <div class="container py-4">
   <h1>{{ todo.title }}</h1>
-  <p>{{ todo.description }}</p>
+  <img src="{{ todo.completed_image.url|default:todo.thumbnail.url }}" class="img-fluid mb-3">
+  <p>{{ todo.description|safe }}</p>
   <p><small>기간: {{ todo.start_date }} ~ {{ todo.end_date }}</small></p>
   <a href="{% url 'cbv:cbv_todo_update' todo.pk %}" class="btn btn-warning btn-sm">수정</a>
   <a href="{% url 'cbv:cbv_todo_delete' todo.pk %}" class="btn btn-danger btn-sm">삭제</a>
 
-  <hr>
-
-  <h4>댓글 쓰기</h4>
+  <hr id="comments">
+  <h4>댓글 ({{ todo.comments.count }})</h4>
   <form method="post" action="{% url 'cbv:comment_create' todo.pk %}">
     {% csrf_token %}
     {{ comment_form.as_p }}
-    <button class="btn btn-primary btn-sm" type="submit">댓글 등록</button>
+    <button class="btn btn-primary btn-sm" type="submit">등록</button>
   </form>
 
-  <hr id="comments">
-  <h4>댓글 ({{ todo.comments.count }})</h4>
-
   {% for comment in comment_page_obj %}
-  <div class="border rounded p-2 mb-3">
+  <div class="border rounded p-2 my-2">
     <strong>{{ comment.user.username }}</strong>
     <small class="text-muted">{{ comment.created_at }}</small>
     <p>{{ comment.message }}</p>
-    {% if user.is_staff or comment.user == user %}
-      <a href="{% url 'cbv:comment_update' comment.pk %}?next=#comments"
-         class="btn btn-outline-secondary btn-sm">수정</a>
-      <a href="{% url 'cbv:comment_delete' comment.pk %}?next=#comments"
-         class="btn btn-outline-danger btn-sm">삭제</a>
+    {% if user.is_staff or user == comment.user %}
+      <a href="{% url 'cbv:comment_update' comment.pk %}?next=#comments" class="btn btn-sm btn-outline-secondary">수정</a>
+      <a href="{% url 'cbv:comment_delete' comment.pk %}?next=#comments" class="btn btn-sm btn-outline-danger">삭제</a>
     {% endif %}
   </div>
   {% empty %}
-    <p>등록된 댓글이 없습니다.</p>
+  <p>댓글이 없습니다.</p>
   {% endfor %}
 
-  {% include 'pagination.html' with page_obj=comment_page_obj %}
+  {% include 'todo/pagination.html' with page_obj=comment_page_obj %}
 </div>
 {% endblock %}

@@ -20,6 +20,8 @@ from django.contrib import admin
 from django.urls import path, include
 from django.views.generic import RedirectView
 from users.views import signup
+from django.conf import settings
+from django.conf.urls.static import static
 
 urlpatterns = [
     path('admin/', admin.site.urls),
@@ -35,5 +37,5 @@ urlpatterns = [
     # Optional: 루트에 바로 리다이렉트 걸어주고 싶다면
     path('', RedirectView.as_view(pattern_name='cbv:cbv_todo_list', permanent=False)),
 ]
-
+static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
 

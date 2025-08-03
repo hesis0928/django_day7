@@ -5,56 +5,32 @@
   <meta charset="utf-8">
   <title>{% block title %}My To-Do App{% endblock %}</title>
 
-  <!-- Bootstrap 5 CSS (CDN) -->
-  <link
-    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
-    rel="stylesheet"
-    integrity="sha384-ENjdO4Dr2bkBIFxQpeoR3G5TTKx1K/Y3oZ6iQmZ6YkP3eX3o5L5HgMXxB4XKoWeG"
-    crossorigin="anonymous"
-  >
-
-  <!-- 내가 만든 커스텀 CSS -->
+  <!-- 로컬 Bootstrap CSS -->
+  <link rel="stylesheet" href="{% static 'vendor/bootstrap/css/bootstrap.min.css' %}">
+  <!-- 커스텀 CSS -->
   <link rel="stylesheet" href="{% static 'css/custom.css' %}">
 </head>
-
 <body class="bg-light">
   <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm mb-4">
     <div class="container">
-      <a class="navbar-brand" href="{% url 'cbv:cbv_todo_list' %}">🏠 Home</a>
-      <div class="collapse navbar-collapse">
-        <ul class="navbar-nav ms-auto">
-          {% if user.is_authenticated %}
-            <li class="nav-item">
-              <a class="nav-link" href="#">
-                {{ user.username }} 님
-              </a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="{% url 'logout' %}">로그아웃</a>
-            </li>
-          {% else %}
-            <li class="nav-item">
-              <a class="nav-link" href="{% url 'signup' %}">회원가입</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="{% url 'login' %}">로그인</a>
-            </li>
-          {% endif %}
-        </ul>
-      </div>
+      <a class="navbar-brand" href="{% url 'cbv:cbv_todo_list' %}">Home</a>
+      <ul class="navbar-nav ms-auto">
+        {% if user.is_authenticated %}
+          <li class="nav-item"><span class="nav-link">{{ user.username }} 님</span></li>
+          <li class="nav-item"><a class="nav-link" href="{% url 'logout' %}">로그아웃</a></li>
+        {% else %}
+          <li class="nav-item"><a class="nav-link" href="{% url 'todo:signup' %}">회원가입</a></li>
+          <li class="nav-item"><a class="nav-link" href="{% url 'login' %}">로그인</a></li>
+        {% endif %}
+      </ul>
     </div>
   </nav>
 
-  <main class="container">
-    {% block content %}
-    {% endblock %}
-  </main>
+  <div class="container">
+    {% block content %}{% endblock %}
+  </div>
 
-  <!-- Bootstrap 5 JS (CDN) -->
-  <script
-    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"
-    integrity="sha384-kenU1KFdBIe4zVF0s0G1M5b4hcpxyD9F7jL+Yl5nI2Qp9K/ScFvJQwWFG2xIhmV8"
-    crossorigin="anonymous"
-  ></script>
+  <!-- 로컬 Bootstrap JS -->
+  <script src="{% static 'vendor/bootstrap/js/bootstrap.bundle.min.js' %}"></script>
 </body>
 </html>

@@ -1,23 +1,26 @@
 {% extends 'base.html' %}
 {% block content %}
-<div class="container py-4">
-  <h1 class="mb-3">To-Do 목록</h1>
-  <a href="{% url 'cbv:cbv_todo_create' %}" class="btn btn-primary mb-3">새 할 일 추가</a>
-
-  <div class="row">
-    {% for todo in page_obj %}
-    <div class="col-md-4 mb-4">
-      <div class="card h-100">
-        <div class="card-body">
-          <h5 class="card-title">{{ todo.title }}</h5>
-          <p class="card-text">{{ todo.description|truncatechars:60 }}</p>
-          <a href="{% url 'cbv:cbv_todo_info' todo.pk %}" class="btn btn-sm btn-outline-secondary">상세보기</a>
-        </div>
+<h1 class="mb-4">To-Do 목록</h1>
+<div class="row">
+  {% for todo in todos %}
+  <div class="col-md-4 mb-3">
+    <div class="card h-100">
+      <img src="{{ todo.thumbnail.url }}" class="card-img-top" alt="썸네일">
+      <div class="card-body">
+        <h5 class="card-title">
+          {{ todo.title }}
+          {% if todo.is_completed %}
+            <span class="badge bg-success">Completed</span>
+          {% endif %}
+        </h5>
+        <p class="card-text">{{ todo.start_date }} ~ {{ todo.end_date }}</p>
+        <a href="{% url 'cbv:cbv_todo_info' todo.pk %}" class="btn btn-primary btn-sm">상세</a>
       </div>
     </div>
-    {% endfor %}
   </div>
-
-  {% include 'pagination.html' with page_obj=page_obj %}
+  {% empty %}
+  <p>등록된 할 일이 없습니다.</p>
+  {% endfor %}
 </div>
+{% include 'todo/pagination.html' with page_obj=page_obj %}
 {% endblock %}

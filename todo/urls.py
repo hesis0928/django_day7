@@ -8,17 +8,17 @@ from .cb_views import (
 app_name = 'todo'
 
 urlpatterns = [
-    # Django 내장 인증 URL (login, logout 등)
+    # Django 내장 auth (로그인/로그아웃)
     path('accounts/', include('django.contrib.auth.urls')),
 
     # To-Do CRUD (CBV)
-    path('todo/', TodoListView.as_view(), name='cbv_todo_list'),
-    path('todo/create/', TodoCreateView.as_view(), name='cbv_todo_create'),
-    path('todo/<int:pk>/', TodoDetailView.as_view(), name='cbv_todo_info'),
-    path('todo/<int:pk>/update/', TodoUpdateView.as_view(), name='cbv_todo_update'),
-    path('todo/<int:pk>/delete/', TodoDeleteView.as_view(), name='cbv_todo_delete'),
+    path('todo/',         TodoListView.as_view(),   name='cbv_todo_list'),
+    path('todo/create/',  TodoCreateView.as_view(), name='cbv_todo_create'),
+    path('todo/<int:pk>/',       TodoDetailView.as_view(), name='cbv_todo_info'),
+    path('todo/<int:pk>/update/',TodoUpdateView.as_view(), name='cbv_todo_update'),
+    path('todo/<int:pk>/delete/',TodoDeleteView.as_view(), name='cbv_todo_delete'),
 
-    # 댓글(Comment) CRUD
+    # 댓글 CRUD
     path('comment/<int:todo_id>/create/',
          CommentCreateView.as_view(),
          name='comment_create'),
