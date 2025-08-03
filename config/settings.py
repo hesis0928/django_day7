@@ -24,9 +24,14 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+
+    # 서드파티 앱
     'django_summernote',
     'django_cleanup.apps.CleanupConfig',
 
+    # 프로젝트 앱
+    'todo',
+    'users',
 
     # 내 앱
     'users.apps.UsersConfig',
@@ -153,15 +158,18 @@ LOGOUT_REDIRECT_URL = 'users:login'
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 # Summernote 설정
-X_FRAME_OPTIONS = 'SAMEORIGIN'
 SUMMERNOTE_CONFIG = {
-    'iframe': False,
+    'disable_resize_editor': True,
+    'attachment_require_authentication': True,
     'summernote': {
+        'width': '100%',
+        'height': '480',
         'toolbar': [
             ['style', ['bold', 'italic', 'underline', 'clear']],
             ['para', ['ul', 'ol', 'paragraph']],
             ['insert', ['link', 'picture', 'video']],
             ['view', ['fullscreen', 'codeview']],
         ],
+        'dialogsInBody': True,
     },
 }

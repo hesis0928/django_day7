@@ -1,14 +1,18 @@
 {% extends 'base.html' %}
 {% block content %}
-<div class="container py-4">
-  <h1>{{ object|yesno:"수정,생성" }} To-Do</h1>
+<div class="container mt-4">
+  <h1>{% if object %}수정{% else %}생성{% endif %} To-Do</h1>
   <form method="post" enctype="multipart/form-data">
     {% csrf_token %}
-    {{ form.as_p }}
-    <button class="btn btn-primary" type="submit">
-      {% if object %}업데이트{% else %}작성{% endif %}
-    </button>
-    <a href="{% url 'cbv:cbv_todo_list' %}" class="btn btn-secondary">취소</a>
+    {% for field in form %}
+      <div class="mb-3">
+        {{ field.label_tag }}
+        {{ field }}
+        {% if field.help_text %}<div class="form-text">{{ field.help_text }}</div>{% endif %}
+        {{ field.errors }}
+      </div>
+    {% endfor %}
+    <button type="submit" class="btn btn-primary">저장</button>
   </form>
 </div>
 {% endblock %}

@@ -24,11 +24,13 @@ from django.conf import settings
 from django.conf.urls.static import static
 
 urlpatterns = [
+    path('summernote/', include('django_summernote.urls')),
     path('admin/', admin.site.urls),
     path('accounts/', include('users.urls')),  # 회원가입·로그인·로그아웃
-    path('', include('todo.urls')),            # To-Do 앱을 루트로
+    path('', include('todo.urls', namespace='todo')),            # To-Do 앱을 루트로
     path('accounts/signup/', signup, name='signup'),
     path('accounts/', include('django.contrib.auth.urls')),
+    path('accounts/', include('users.urls', namespace='users')),
     path('cbv/', include(('todo.urls', 'todo'), namespace='cbv')),
 
     # ← 이 부분을 추가
@@ -37,5 +39,8 @@ urlpatterns = [
     # Optional: 루트에 바로 리다이렉트 걸어주고 싶다면
     path('', RedirectView.as_view(pattern_name='cbv:cbv_todo_list', permanent=False)),
 ]
-static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
+if settings.DEBUG:
+    urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
+
+
 

@@ -1,26 +1,19 @@
 {% extends 'base.html' %}
 {% block content %}
-<h1 class="mb-4">To-Do 목록</h1>
-<div class="row">
-  {% for todo in todos %}
-  <div class="col-md-4 mb-3">
-    <div class="card h-100">
-      <img src="{{ todo.thumbnail.url }}" class="card-img-top" alt="썸네일">
-      <div class="card-body">
-        <h5 class="card-title">
-          {{ todo.title }}
-          {% if todo.is_completed %}
-            <span class="badge bg-success">Completed</span>
-          {% endif %}
-        </h5>
-        <p class="card-text">{{ todo.start_date }} ~ {{ todo.end_date }}</p>
-        <a href="{% url 'cbv:cbv_todo_info' todo.pk %}" class="btn btn-primary btn-sm">상세</a>
-      </div>
-    </div>
-  </div>
-  {% empty %}
-  <p>등록된 할 일이 없습니다.</p>
-  {% endfor %}
+<div class="container mt-4">
+  <h1>To-Do List</h1>
+  <a href="{% url 'todo:cbv_todo_create' %}" class="btn btn-primary mb-3">새로 만들기</a>
+  <ul class="list-group">
+    {% for todo in todos %}
+    <li class="list-group-item d-flex align-items-center">
+      <img src="{{ todo.thumbnail.url }}" class="me-3" width="50" height="50" alt="thumb">
+      <a href="{% url 'todo:cbv_todo_info' todo.pk %}">{{ todo.title }}</a>
+      {% if todo.is_completed %}<span class="badge bg-success ms-auto">Completed</span>{% endif %}
+    </li>
+    {% empty %}
+    <li class="list-group-item">등록된 할 일이 없습니다.</li>
+    {% endfor %}
+  </ul>
+  {% include "todo/pagination.html" %}
 </div>
-{% include 'todo/pagination.html' with page_obj=page_obj %}
 {% endblock %}
